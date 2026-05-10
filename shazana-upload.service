@@ -1,0 +1,16 @@
+[Unit]
+Description=Shazana upload service
+After=network.target
+
+[Service]
+Type=simple
+User=waheed
+Group=waheed
+WorkingDirectory=/home/waheed/Shazana
+ExecStart=/usr/bin/python3 /home/waheed/Shazana/app.py
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
